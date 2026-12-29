@@ -82,7 +82,7 @@ def validate_testset(testset: List) -> Dict[str, Any]:
         validation_report["issues"].append("Too few test ratings (< 10)")
     
     # Check for missing values
-    for uid, iid, rating in testset[:100]:  # Sample check
+    for _, _, rating in testset[:100]:  # Sample check
         if rating is None:
             validation_report["is_valid"] = False
             validation_report["issues"].append("Missing ratings found")
@@ -104,7 +104,7 @@ def get_rating_distribution(trainset: Any) -> Dict[str, Any]:
     """
     ratings = []
     for uid in trainset.all_users():
-        for iid, rating in trainset.ur[uid]:
+        for _, rating in trainset.ur[uid]:
             ratings.append(rating)
     
     ratings = np.array(ratings)
@@ -234,7 +234,7 @@ if __name__ == "__main__":
     trainset, testset, _ = load_and_split()
     report = preprocess_data(trainset, testset)
     
-    print(f"\nPreprocessing Report:")
+    print("\nPreprocessing Report:")
     print(f"  - Successful: {report['preprocessing_successful']}")
     print(f"  - Mean rating: {report['rating_distribution']['mean']:.2f}")
     print(f"  - Ratings per user: {report['user_activity']['mean_ratings_per_user']:.1f}")

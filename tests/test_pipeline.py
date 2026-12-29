@@ -38,7 +38,7 @@ class TestDataIngestion:
     
     def test_get_data_stats(self):
         """Test that get_data_stats returns correct statistics."""
-        from pipeline.data_ingestion import load_data, get_data_stats
+        from pipeline.data_ingestion import get_data_stats, load_data
         
         data = load_data('ml-100k')
         stats = get_data_stats(data)
@@ -201,9 +201,10 @@ class TestEvaluation:
     
     def test_create_prediction_distribution_plot(self):
         """Test plot creation."""
-        from pipeline.evaluation import create_prediction_distribution_plot
         from surprise import SVD, Dataset
         from surprise.model_selection import train_test_split
+
+        from pipeline.evaluation import create_prediction_distribution_plot
         
         # Quick training for test
         data = Dataset.load_builtin('ml-100k')
@@ -429,9 +430,9 @@ class TestConfig:
         """Test that config has required values."""
         from pipeline.config import (
             DATASET_NAME,
-            TEST_SIZE,
             DEFAULT_MODEL_TYPE,
             MODEL_CONFIGS,
+            TEST_SIZE,
         )
         
         assert DATASET_NAME == 'ml-100k'

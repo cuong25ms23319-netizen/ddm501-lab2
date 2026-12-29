@@ -38,6 +38,11 @@ The same modules are used by the command line, the experiments and the Airflow D
 ### 1. Start MLflow and Airflow
 
 ```bash
+git clone https://github.com/cuong25ms23319-netizen/ddm501-lab2.git
+cd ddm501-lab2
+```
+
+```bash
 docker compose up -d --build --wait
 ```
 
@@ -165,6 +170,19 @@ docker compose exec airflow-scheduler python -m pytest -p no:cacheprovider tests
 **Airflow: completed DAG run**
 
 ![Airflow DAG](docs/images/airflow_dag.png)
+
+## Where to find each requirement
+
+| Requirement | Where |
+|---|---|
+| Modular pipeline | `pipeline/`, one module per stage |
+| Reproducible execution | `RANDOM_STATE` in `pipeline/config.py`, `test_training_is_reproducible` |
+| Error handling | `require_valid_data()`, `build_model()`, quality gate, DAG cleanup |
+| MLflow setup | `docker-compose.yml`, `setup_mlflow()` in `pipeline/training.py` |
+| Parameters, metrics, artifacts | `train_model()`, `evaluate_model()`, screenshots above |
+| Model registry | `pipeline/registry.py`, screenshot above |
+| Airflow DAG and weekly schedule | `dags/ml_training_dag.py`, `tests/test_dag.py`, screenshot above |
+| At least 5 experiments with analysis | [experiment_report.md](experiment_report.md), nine experiments |
 
 ## Project structure
 

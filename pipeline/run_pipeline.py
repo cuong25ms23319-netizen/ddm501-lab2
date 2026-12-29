@@ -19,10 +19,10 @@ from typing import Any, Dict
 
 from pipeline.config import CV_FOLDS, DATASET_NAME, DEFAULT_MODEL_TYPE
 from pipeline.data_ingestion import load_and_split
-from pipeline.preprocessing import preprocess_data, require_valid_data
-from pipeline.training import get_default_params, setup_mlflow, train_model
 from pipeline.evaluation import evaluate_model
+from pipeline.preprocessing import preprocess_data, require_valid_data
 from pipeline.registry import register_best_model
+from pipeline.training import get_default_params, setup_mlflow, train_model
 
 # Setup logging
 logging.basicConfig(

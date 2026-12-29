@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import matplotlib.pyplot as plt
 import mlflow
 import numpy as np
 
@@ -38,8 +39,6 @@ from pipeline.data_ingestion import get_data_version, load_and_split
 from pipeline.evaluation import evaluate_model
 from pipeline.registry import compare_runs, register_best_model
 from pipeline.training import cross_validate_model, setup_mlflow, train_model
-
-import matplotlib.pyplot as plt  # After pipeline.evaluation, which sets the backend
 
 # Setup logging
 logging.basicConfig(

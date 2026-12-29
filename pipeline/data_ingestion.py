@@ -16,7 +16,7 @@ from surprise import Dataset
 from surprise.builtin_datasets import BUILTIN_DATASETS
 from surprise.model_selection import train_test_split
 
-from pipeline.config import DATASET_NAME, TEST_SIZE, RANDOM_STATE
+from pipeline.config import DATASET_NAME, RANDOM_STATE, TEST_SIZE
 
 # Setup logging
 logging.basicConfig(level=logging.INFO)
@@ -153,13 +153,13 @@ if __name__ == "__main__":
     
     trainset, testset, stats = load_and_split()
     
-    print(f"\nDataset Statistics:")
+    print("\nDataset Statistics:")
     print(f"  - Users: {stats['n_users']}")
     print(f"  - Items: {stats['n_items']}")
     print(f"  - Ratings: {stats['n_ratings']}")
     print(f"  - Rating scale: {stats['rating_scale']}")
     print(f"  - Global mean: {stats['global_mean']:.2f}")
     
-    print(f"\nData split:")
+    print("\nData split:")
     print(f"  - Training: {trainset.n_ratings} ratings")
     print(f"  - Test: {len(testset)} ratings")

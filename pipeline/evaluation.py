@@ -202,7 +202,7 @@ def create_error_by_rating_plot(predictions: List) -> plt.Figure:
     ratings = sorted(rating_groups.keys())
     positions = range(len(ratings))
     
-    bp = ax.boxplot(
+    ax.boxplot(
         [rating_groups[r] for r in ratings],
         positions=positions,
         widths=0.6
