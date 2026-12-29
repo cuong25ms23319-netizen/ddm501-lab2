@@ -1,0 +1,11 @@
+# Airflow with the pipeline dependencies. The code itself is mounted by Compose.
+FROM apache/airflow:2.8.0-python3.11
+
+COPY requirements-ml.txt /requirements-ml.txt
+
+# Naming the Airflow version again stops pip from changing it
+RUN pip install --no-cache-dir \
+    "apache-airflow==${AIRFLOW_VERSION}" -r /requirements-ml.txt pytest==7.4.3
+
+# Volumes mounted here inherit the owner, so the airflow user can write to them
+RUN mkdir -p /opt/airflow/data /opt/airflow/models /opt/airflow/artifacts

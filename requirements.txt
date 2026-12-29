@@ -1,0 +1,7 @@
+# Local environment (Python 3.11).
+# Airflow is not listed: it needs SQLAlchemy 1.4 and runs in its own Docker image.
+-r requirements-ml.txt
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
