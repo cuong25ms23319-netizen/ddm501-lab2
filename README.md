@@ -2,6 +2,13 @@
 
 DDM501 - Lab 2: ML Pipeline & Experiment Tracking
 
+**Team members**
+
+| Name | Student ID |
+|---|---|
+| Lê Lâm Vĩnh | 25MS23328 |
+| Nguyễn Huy Cường | 25MS23319 |
+
 A reproducible training pipeline for the movie rating model of Lab 1. It compares SVD,
 NMF and KNN models on MovieLens 100K, tracks every run in MLflow, versions models in the
 MLflow registry, and retrains weekly with Airflow.
